@@ -36,8 +36,3 @@ python manage.py runserver
 source venv/bin/activate
 ```
 
-## Important notes
-- This is a student/demo application, not a certified blood-bank or clinical system.
-- Do not use it to make real transfusion or compatibility decisions.
-- For deployment, set a secure SECRET_KEY, DEBUG=False, configure ALLOWED_HOSTS, HTTPS, backups, access controls, audit logging and appropriate privacy/security review.
-- Request approval checks the demo stock total; a production system needs transactional inventory reservation and stricter workflow controls.
