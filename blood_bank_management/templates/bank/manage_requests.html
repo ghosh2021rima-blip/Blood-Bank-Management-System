@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Manage blood requests</h1>
+<div class="card p-3 table-responsive"><table class="table align-middle"><thead><tr><th>Patient</th><th>Blood group</th><th>Units</th><th>Hospital</th><th>Needed by</th><th>Status</th><th>Action</th></tr></thead><tbody>
+{% for r in items %}<tr><td>{{ r.patient.username }}</td><td>{{ r.blood_group }}</td><td>{{ r.units }}</td><td>{{ r.hospital }}</td><td>{{ r.needed_by }}</td><td>{{ r.get_status_display }}</td><td>
+<a class="btn btn-sm btn-success" href="{% url 'update_request' r.pk 'APPROVED' %}">Approve</a>
+<a class="btn btn-sm btn-outline-danger" href="{% url 'update_request' r.pk 'REJECTED' %}">Reject</a>
+</td></tr>{% empty %}<tr><td colspan="7">No requests found.</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="small text-muted">Use the Django admin to verify donation records. Only verified donations are included in stock.</p>
+{% endblock %}

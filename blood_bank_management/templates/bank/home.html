@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero p-5 mb-4">
+ <h1 class="display-5 fw-bold">Blood Bank Management System</h1>
+ <p class="lead">Connect donors, patients and blood-bank administrators.</p>
+ <a class="btn btn-light btn-lg me-2" href="{% url 'register' %}">Join now</a>
+ <a class="btn btn-outline-light btn-lg" href="{% url 'login' %}">Login</a>
+</section>
+<h2 class="h4 mb-3">Verified blood stock</h2>
+<div class="row g-3">
+ {% for group, units in stock.items %}
+ <div class="col-6 col-md-3"><div class="card p-3 text-center"><div class="text-danger fs-2 fw-bold">{{ group }}</div><div>{{ units }} unit(s)</div></div></div>
+ {% endfor %}
+</div>
+<p class="text-muted small mt-3">Stock is an indicative record based on verified donations and approved/fulfilled requests. Clinical compatibility and transfusion decisions must be made by qualified medical staff.</p>
+{% endblock %}
